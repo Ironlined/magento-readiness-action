@@ -1,0 +1,21 @@
+name: Ironlined Magento Open Source Readiness
+description: Check a prepared Magento inventory for 2.4.9 migration constraints. Does not run store code.
+author: Ironlined
+branding:
+  icon: shopping-bag
+  color: blue
+inputs:
+  directory:
+    description: Relative path to a trusted store copy inside the workspace
+    default: '.'
+  php-version:
+    description: Planned destination PHP version including patch
+    default: '8.5.0'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        STORE_PATH: ${{ inputs.directory }}
+        DEST_PHP: ${{ inputs.php-version }}
+      run: bash "$GITHUB_ACTION_PATH/check.sh"
